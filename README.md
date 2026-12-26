@@ -1,16 +1,18 @@
 # Senior Marfo, web developer
 
-My personal website. It is one file, `index.html`, with no build step.
+My personal website: https://senior-marfo.github.io/
 
-## View it
-Open `index.html` in a browser.
+Plain HTML, CSS and JavaScript with no build step. Open `index.html` in a browser to view it.
 
-## Edit it
-- Text: edit the HTML in `index.html`.
-- Skills display: edit `STEPS`, `CODE` and `CHECKS` in the script at the bottom.
-- Email address: change it in the contact section, in `EMAIL` in the script, and in the `ld+json` block at the top.
+| File | What it holds |
+| --- | --- |
+| `index.html`, `services.html`, `skills.html`, `about.html`, `contact.html` | The pages |
+| `site.css` | Colours, type and layout for every page |
+| `site.js` | Menu, motion switch and entrance animation |
+| `shop.js` | The sample shop on the home page |
+| `skills.js` | The skills display (`STEPS`, `CODE`, `CHECKS`) |
+| `contact.js` | The enquiry form (`EMAIL`, `WHATSAPP`) |
 
-## Put it online
-The repository must be public on a free GitHub account.
-Go to **Settings > Pages**, choose **Deploy from a branch**, then **main** and **/ (root)**, and save.
-The address is https://senior-marfo.github.io/
+The header, menu and footer are repeated in each page, so change them in all five.
+The WhatsApp number and email also appear in those parts and in `index.html`'s `ld+json` block.
+Changes pushed to `main` go live in a minute or two.
