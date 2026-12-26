@@ -42,7 +42,7 @@ const SCENES = {
   },
   build: {
     base: 16,
-    html: `<div class="win"><div style="--dx:-120px;left:12px;top:12px;width:316px;height:34px;background:#1b1d21">Your shop</div><div style="--dx:-160px;left:12px;top:56px;width:150px;height:136px;background:#8d939c">Photo</div><div style="--dx:140px;left:176px;top:62px;width:152px;height:56px;background:#eceef0;color:#1b1d21;font-size:24px">GH₵ 120</div><div style="--dx:180px;left:176px;top:142px;width:152px;height:50px;background:#1d4fc4">Buy now</div></div><pre class="code3">${LINES.map(() => '<span></span>').join('')}</pre>`,
+    html: `<div class="win"><div style="--dx:-120px;left:12px;top:12px;width:316px;height:34px;background:#1b1d21">Your shop</div><div style="--dx:-160px;left:12px;top:56px;width:150px;height:136px;background:#8d939c">Photo</div><div style="--dx:140px;left:176px;top:62px;width:152px;height:56px;background:#eceef0;color:#1b1d21;font-size:24px">$120</div><div style="--dx:180px;left:176px;top:142px;width:152px;height:50px;background:#1d4fc4">Buy now</div></div><pre class="code3">${LINES.map(() => '<span></span>').join('')}</pre>`,
     run() {
       const parts = all('.win>div'), rows = all('.code3 span');
       if (motion.paused) { rows.forEach((r, i) => { r.textContent = LINES[i]; r.className = ''; }); parts.forEach(p => p.classList.add('in3')); return; }
@@ -56,7 +56,7 @@ const SCENES = {
   },
   qa: {
     base: -14,
-    html: `<div class="dut"><div style="top:16px;width:128px;height:110px;background:#cfd3d8"></div><div style="top:140px">Cotton shirt</div><div style="top:182px;font-size:22px">GH₵ 120</div><div class="btn3">Buy now</div></div><div class="beam"></div>${CHECKS.map((t, i) => `<div class="rep glass" style="top:${-168 + i * 86}px"><b>Waiting</b>${t}</div>`).join('')}`,
+    html: `<div class="dut"><div style="top:16px;width:128px;height:110px;background:#cfd3d8"></div><div style="top:140px">Cotton shirt</div><div style="top:182px;font-size:22px">$120</div><div class="btn3">Buy now</div></div><div class="beam"></div>${CHECKS.map((t, i) => `<div class="rep glass" style="top:${-168 + i * 86}px"><b>Waiting</b>${t}</div>`).join('')}`,
     run() {
       const reps = all('.rep'), set = (i, t, c) => { reps[i].querySelector('b').textContent = t; reps[i].className = `rep glass ${c}`; };
       if (motion.paused) { reps.forEach((_, i) => set(i, 'Pass', 'on3')); world.classList.remove('bug'); return; }
