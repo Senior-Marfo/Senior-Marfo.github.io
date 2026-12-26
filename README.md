@@ -10,7 +10,7 @@ Plain HTML, CSS and JavaScript with no build step. Open `index.html` in a browse
 | `site.css` | Colours, type and layout for every page |
 | `site.js` | Menu, motion switch and entrance animation |
 | `shop.js` | The sample shop on the home page |
-| `skills.js` | The skills display (`STEPS`, `CODE`, `CHECKS`) |
+| `skills.js`, `skills.css` | The 3D skills scenes (text in `SKILLS`, scenes in `SCENES`) |
 | `contact.js` | The enquiry form (`EMAIL`, `WHATSAPP`) |
 
 The header, menu and footer are repeated in each page, so change them in all five.

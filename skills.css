@@ -1,0 +1,69 @@
+/* The skills display. Each scene is drawn in a 420 x 400 space and scaled to fit. */
+.skills{background:radial-gradient(90% 70% at 55% 45%,#4a5059,#1b1d21 75%) var(--ink);color:#fff;overflow:hidden}
+.skills :focus-visible{outline-color:#fff}
+.show{display:grid;grid-template-columns:220px minmax(0,1fr) 290px;gap:clamp(20px,3vw,44px);align-items:center;margin-top:28px}
+.tabs{display:grid;gap:4px}
+.tabs button{position:relative;overflow:hidden;min-height:46px;padding:8px 16px;border:1px solid transparent;border-radius:10px;background:none;color:#fff;font:500 16px/1.25 "Hanken Grotesk",Arial,sans-serif;text-align:left;cursor:pointer;transition:background-color .2s}
+.tabs button:hover{background:#ffffff14}
+.tabs [aria-pressed=true]{background:#ffffff24;border-color:#ffffff59}
+.auto .tabs [aria-pressed=true]::after{content:"";position:absolute;inset:auto 0 0;height:3px;background:#fff;transform-origin:left;animation:fill 9s linear}
+@keyframes fill{from{transform:scaleX(0)}}
+.copy h2{font-size:28px}.copy p{margin:14px 0}.copy ul{margin:0;padding-left:1.1em}
+.scene{position:relative;height:500px;perspective:1100px;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none;border-radius:16px}
+.scene:active{cursor:grabbing}
+.scene canvas{position:absolute;inset:0;width:100%;height:100%}
+.world{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d}
+.world *{box-sizing:border-box}
+.world>*{position:absolute;transform-style:preserve-3d}
+.glass{background:linear-gradient(135deg,#ffffff3d,#ffffff14);border:1px solid #ffffff73;border-radius:14px}
+.hud{position:absolute;left:50%;width:max-content;transform:translateX(-50%);max-width:96%;padding:10px 16px;font-size:16px;line-height:1.35;text-align:center;pointer-events:none}
+.hud.t{top:4px}.hud.b{bottom:4px}
+.hud span{display:inline-block;padding:5px 12px;border-radius:8px;transition:background-color .3s,color .3s;white-space:nowrap}.hud span.now{background:#fff;color:var(--ink)}
+
+/* UI/UX: one screen pulled apart into its design layers */
+.lay{width:172px;height:310px;left:-86px;top:-155px;border-radius:20px;transition:transform 1.1s cubic-bezier(.5,0,.2,1);transform:translateZ(calc(var(--n)*4px))}
+.open .lay{transform:translate3d(calc(var(--n)*84px),calc(var(--n)*-20px),calc(var(--n)*80px))}
+.lay em{position:absolute;left:0;top:-34px;font:600 18px/1 "Hanken Grotesk",Arial,sans-serif;opacity:0;transition:opacity .5s;white-space:nowrap}.open .lay em{opacity:1}
+.lay i,.lay b,.lay u{position:absolute;display:block;border-radius:8px;text-decoration:none;font-style:normal}
+.l1{background:#fff}.l1 i{border:2px dashed #8a9099}
+.l2{background:#ffffff1f;border:1px solid #ffffff66}
+.l3{border:1px solid #ffffff66;color:#fff}.l3 .sh{background:var(--ink)}.l3 .ttl{color:var(--ink)}.l3,.l3 .sh,.l3 .ttl{transition:transform 1.1s cubic-bezier(.5,0,.2,1),background-color .8s,color .8s}.open .l3{background:#1b1d2199}.open .l3 .sh{background:#fff}.open .l3 .ttl{color:#fff}
+.l3 b{font:600 19px/1.1 "Hanken Grotesk",Arial,sans-serif}
+
+/* Prototyping: linked screens that can be pressed */
+.ph3{width:158px;height:300px;left:-79px;top:-150px;padding:16px 14px;border-radius:22px;background:#fff;color:var(--ink);border:5px solid #cfd3d8;display:flex;flex-direction:column;gap:12px;font:600 18px/1.2 "Hanken Grotesk",Arial,sans-serif;transition:transform .8s cubic-bezier(.4,0,.2,1),filter .8s;transform:translate3d(calc(var(--p)*118px + var(--s)),0,calc(var(--q)*-90px)) rotateY(calc(var(--p)*-22deg));filter:brightness(.62)}
+.ph3.now{transform:translate3d(var(--s),0,70px);filter:none}
+.ph3 i{display:block;border:2px dashed #8a9099;border-radius:8px;height:92px}.ph3 i+i{height:30px}
+.ph3 button{position:relative;margin-top:auto;min-height:48px;border:0;border-radius:8px;background:var(--blue);color:#fff;font:600 17px "Hanken Grotesk",Arial,sans-serif;cursor:pointer}
+.ph3.now.tap button::after{content:"";position:absolute;left:50%;top:50%;width:44px;height:44px;margin:-22px;border-radius:50%;border:4px solid var(--ink);animation:tap3 1s}
+@keyframes tap3{0%{transform:scale(2.4);opacity:0}60%{transform:scale(1);opacity:1}100%{transform:scale(1.7);opacity:0}}
+
+/* Development: each line of code places a part of the page */
+.win{left:-170px;top:-196px;width:340px;height:226px;background:#fff;border-radius:12px;border-top:22px solid #cfd3d8}
+.win>*{position:absolute;border-radius:6px;transition:transform .8s cubic-bezier(.2,.8,.3,1),opacity .4s;transform:translate3d(var(--dx),120px,300px) rotateX(50deg);opacity:0;color:#fff;font:600 17px/1 "Hanken Grotesk",Arial,sans-serif;display:grid;place-items:center}
+.win>.in3{transform:translateZ(14px);opacity:1;box-shadow:0 8px 14px #1b1d2133}
+.code3{left:-170px;top:52px;width:340px;height:142px;margin:0;padding:14px 18px;border-radius:12px;background:#0f1012;border:1px solid #8a9099;font:18px/28px ui-monospace,Menlo,Consolas,monospace;transform:translateZ(60px)}
+.code3 span{display:block;min-height:28px;white-space:pre}.code3 .now{background:#ffffff2b;border-radius:5px}
+
+/* QA: a scanner passes over the screen and reports what it finds */
+.dut{left:-190px;top:-165px;width:172px;height:330px;border-radius:22px;background:#fff;border:6px solid #cfd3d8;box-shadow:inset 0 0 0 1px #8a9099}
+.dut::before{content:"";position:absolute;inset:-6px;border-radius:22px;background:#6f757e;transform:translateZ(-22px)}
+.dut>*{position:absolute;left:16px;border-radius:8px;color:var(--ink);font:600 18px/1.1 "Hanken Grotesk",Arial,sans-serif}
+.dut .btn3{top:242px;width:128px;height:46px;background:var(--blue);color:#fff;display:grid;place-items:center;transition:transform .5s}
+.bug .btn3{transform:translate3d(52px,4px,20px) rotate(7deg)}
+.beam{left:-204px;top:-165px;width:200px;height:6px;background:#7da0ff;box-shadow:0 0 22px 7px #7da0ffa6;border-radius:3px;transform:translateZ(34px)}
+.beam.go3{animation:beam 4s ease-in-out}@keyframes beam{0%{transform:translate3d(0,0,34px)}80%,100%{transform:translate3d(0,322px,34px)}}
+.rep{left:14px;width:196px;padding:10px 12px;font:500 17px/1.25 "Hanken Grotesk",Arial,sans-serif;opacity:.4;transform:translateZ(0);transition:transform .5s,opacity .4s}
+.rep.on3{opacity:1;transform:translateZ(56px)}.rep b{display:block;font-weight:700}.rep.bad{background:#fff;color:var(--ink)}
+
+/* Data modelling: loose tables line up, then their relationships are drawn */
+.tb{width:164px;border-radius:10px;overflow:hidden;background:#fff;color:var(--ink);font:500 17px/27px "Hanken Grotesk",Arial,sans-serif;transition:transform 1s cubic-bezier(.4,0,.2,1);transform:translateZ(34px)}
+.tb b{display:block;padding:3px 12px;background:var(--blue);color:#fff;font-weight:600}.tb span{display:block;padding:0 12px;border-top:1px solid #cfd3d8}
+.mess .tb{transform:translate3d(var(--mx),var(--my),var(--mz)) rotate(var(--mr)) rotateY(35deg)}
+.rel{left:-210px;top:-200px;width:420px;height:400px;overflow:visible}
+.rel path{fill:none;stroke:#fff;stroke-width:3;stroke-dasharray:420;transition:stroke-dashoffset 1.2s}.mess .rel path{stroke-dashoffset:420}
+.rel text{fill:#fff;font:700 19px "Hanken Grotesk",Arial,sans-serif;transition:opacity .4s .8s}.mess .rel text{opacity:0;transition:none}
+.still .world *{transition:none!important}
+
+@media(max-width:1080px){.show{grid-template-columns:minmax(0,1fr) 250px}.tabs{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px}.tabs button{border-color:#ffffff40}.scene{height:460px}}
+@media(max-width:700px){.show{grid-template-columns:minmax(0,1fr)}.tabs{flex-wrap:nowrap;overflow-x:auto;margin:0 calc(var(--gut)*-1);padding:4px var(--gut) 10px;scrollbar-width:thin;scrollbar-color:#8a9099 transparent}.tabs button{flex:none}.scene{height:410px}.copy{min-height:285px}}
